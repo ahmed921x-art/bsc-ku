@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BSC KU">
+<meta name="theme-color" content="#6366f1">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<link rel="icon" type="image/png" href="favicon.png" sizes="512x512">
+<title>Virtual Biology Labs | المختبرات الافتراضية | BSC KU</title>
+<meta name="description" content="10 interactive 3D virtual biology laboratories by the Biological Sciences Club, Kuwait University — microbiology, molecular, plant and animal biology.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BSC KU">
+<meta property="og:title" content="Virtual Biology Labs | BSC KU">
+<meta property="og:description" content="10 interactive virtual laboratories in microbiology, molecular, plant and animal biology.">
+<meta property="og:image" content="https://biosci-ku.com/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="navbar.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="labs/css/labs.css" rel="stylesheet">
+<style>:root{--bg:#1e1e1e;--text:#f0f0f0;--muted:#888;--border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.13);--card-bg:rgba(26,26,26,.92)}</style>
+<script src="splash.js"></script>
+</head>
+<body class="vl-body">
+
+<div class="vl-loading" id="vlLoading" role="status" aria-live="polite">
+  <div class="box">
+    <div class="vl-logo-chip"><img src="logo-light.png" alt="Biological Sciences Club — official logo"></div>
+    <div class="vl-h sm" style="font-family:'Plus Jakarta Sans',sans-serif">Biological Sciences Club · Virtual Biology Labs</div>
+    <div class="vl-ar vl-muted" style="font-weight:700">نادي العلوم البيولوجية – المختبرات الافتراضية</div>
+    <div class="bar"><i></i></div>
+    <div class="vl-muted vl-small" style="font-family:'Plus Jakarta Sans',sans-serif">Loading the laboratories…</div>
+  </div>
+</div>
+
+<header class="navbar" id="navbar">
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="BSC KU Logo">
+    <div class="brand-text">
+      <strong data-ar="نادي العلوم البيولوجية" data-en="Biological Sciences Club">نادي العلوم البيولوجية</strong>
+      <span data-ar="جامعة الكويت" data-en="Kuwait University">جامعة الكويت</span>
+    </div>
+  </a>
+  <nav class="nav-links" id="navLinks">
+    <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+    <a href="services.html" data-ar="الخدمات" data-en="Services">الخدمات</a>
+    <a href="labs.html" class="vlabs-link active"><img class="vlabs-logo" src="logo-light.png" alt=""><span data-ar="المختبرات الافتراضية" data-en="Virtual Labs">المختبرات الافتراضية</span></a>
+    <a href="majors.html" data-ar="التخصصات" data-en="Majors">التخصصات</a>
+    <a href="notes.html" data-ar="المراجعات" data-en="Study Resources">المراجعات</a>
+    <a href="explain.html" data-ar="شرح المواد" data-en="Course Explainers">شرح المواد</a>
+    <a href="advisors.html" data-ar="المرشدون" data-en="Advisors">المرشدون</a>
+    <a href="events.html" data-ar="الأنشطة" data-en="Activities">الأنشطة</a>
+    <a href="about.html" data-ar="عن النادي" data-en="About">عن النادي</a>
+    <a href="join.html" class="join-link" data-ar="انضم للنادي" data-en="Join Us">انضم للنادي</a>
+    <a href="ask.html" data-ar="اسأل النادي" data-en="Ask Us">اسأل النادي</a>
+  </nav>
+  <div class="nav-utils">
+    <div class="ku-dropdown">
+      <button class="ku-btn" id="kuBtn" onclick="toggleKuMenu()" title="روابط الجامعة">
+        <span data-ar="الجامعة" data-en="KU">الجامعة</span>
+      </button>
+      <div class="ku-menu" id="kuMenu">
+        <a href="https://moodle.ku.edu.kw/login/index.php" target="_blank" rel="noopener" class="ku-item"><span>📚</span><div><strong>Moodle</strong><span data-ar="نظام التعلم الإلكتروني" data-en="E-Learning System">نظام التعلم الإلكتروني</span></div></a>
+        <a href="https://portal.ku.edu.kw/sisapp/faces/login.jspx" target="_blank" rel="noopener" class="ku-item"><span>🏛️</span><div><strong data-ar="سستم الجامعة" data-en="KU Portal">سستم الجامعة</strong><span data-ar="النظام الأكاديمي" data-en="Academic System">النظام الأكاديمي</span></div></a>
+      </div>
+    </div>
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()" title="Switch Language"><span id="langLabel">EN</span></button>
+    <button id="themeToggle" onclick="toggleTheme()" title="الوضع الصباحي"></button>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="القائمة"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <nav class="mobile-nav">
+    <a href="index.html" data-ar="🏠 الرئيسية" data-en="🏠 Home">🏠 الرئيسية</a>
+    <a href="services.html" data-ar="⚙️ الخدمات" data-en="⚙️ Services">⚙️ الخدمات</a>
+    <a href="labs.html" class="vlabs-link active"><img class="vlabs-logo" src="logo-light.png" alt=""><span data-ar="المختبرات الافتراضية" data-en="Virtual Labs">المختبرات الافتراضية</span></a>
+    <a href="majors.html" data-ar="🧬 التخصصات" data-en="🧬 Majors">🧬 التخصصات</a>
+    <a href="notes.html" data-ar="📚 المراجعات" data-en="📚 Study Resources">📚 المراجعات</a>
+    <a href="explain.html" data-ar="🎬 شرح المواد" data-en="🎬 Course Explainers">🎬 شرح المواد</a>
+    <a href="advisors.html" data-ar="🎓 المرشدون" data-en="🎓 Advisors">🎓 المرشدون</a>
+    <a href="events.html" data-ar="🎉 الأنشطة" data-en="🎉 Activities">🎉 الأنشطة</a>
+    <a href="about.html" data-ar="ℹ️ عن النادي" data-en="ℹ️ About">ℹ️ عن النادي</a>
+    <a href="join.html" data-ar="✍️ انضم للنادي" data-en="✍️ Join Us">✍️ انضم للنادي</a>
+    <a href="ask.html" data-ar="💬 اسأل النادي" data-en="💬 Ask Us">💬 اسأل النادي</a>
+  </nav>
+</div>
+
+<main class="vl-wrap" id="vlHub" dir="ltr" lang="en">
+  <noscript><p style="padding:2rem">The virtual laboratories need JavaScript enabled.</p></noscript>
+</main>
+
+<footer class="vl-footer">
+  <div class="vl-brandline">
+    <span class="vl-logo-chip sm"><img src="logo-light.png" alt="Biological Sciences Club logo"></span>
+    <div><strong style="color:var(--text)">Biological Sciences Club · Virtual Biology Labs</strong><br><span class="vl-ar">نادي العلوم البيولوجية – المختبرات الافتراضية · جامعة الكويت</span></div>
+  </div>
+  <div style="font-family:'Plus Jakarta Sans',sans-serif">All results are simulated educational data. <a href="index.html" style="text-decoration:underline">Back to the club website</a></div>
+</footer>
+
+<script src="theme.js"></script>
+<script type="module">
+  import { bootHub } from './labs/js/hub.js';
+  bootHub();
+</script>
+<script type="module" src="account.js"></script>
+</body>
+</html>
