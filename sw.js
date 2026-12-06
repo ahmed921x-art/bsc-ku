@@ -1,5 +1,5 @@
 // BSC KU — Service Worker
-const CACHE = 'bscku-v20';
+const CACHE = 'bscku-v21';
 const STATIC = [
   '/',
   '/index.html',
@@ -16,6 +16,7 @@ const STATIC = [
   '/major.html',
   '/games.html',
   '/navbar.css',
+  '/navbar.css?v=21',
   '/aurora.css',
   '/theme.js',
   '/splash.js',
