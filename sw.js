@@ -1,5 +1,5 @@
 // BSC KU — Service Worker
-const CACHE = 'bscku-v19';
+const CACHE = 'bscku-v20';
 const STATIC = [
   '/',
   '/index.html',
@@ -24,7 +24,36 @@ const STATIC = [
   '/logo.png',
   '/favicon.png',
   '/favicon-192.png',
-  '/manifest.json'
+  '/manifest.json',
+  // Virtual Biology Labs (hub, shell, engine, 10 lab modules, 3D bench + three.js)
+  '/lab.html',
+  '/labs.html',
+  '/logo-light.png',
+  '/labs/css/labs.css',
+  '/labs/js/bench3d.js',
+  '/labs/js/charts.js',
+  '/labs/js/engine.js',
+  '/labs/js/hub.js',
+  '/labs/js/models3d.js',
+  '/labs/js/progress.js',
+  '/labs/js/registry.js',
+  '/labs/js/labs/lab01-streak.js',
+  '/labs/js/labs/lab02-growth.js',
+  '/labs/js/labs/lab03-dna.js',
+  '/labs/js/labs/lab04-pcr.js',
+  '/labs/js/labs/lab05-gel.js',
+  '/labs/js/labs/lab06-photosynthesis.js',
+  '/labs/js/labs/lab07-transpiration.js',
+  '/labs/js/labs/lab08-microscopy.js',
+  '/labs/js/labs/lab09-histology.js',
+  '/labs/js/labs/lab10-osmosis.js',
+  '/virtual-lab/vendor/three.module.min.js',
+  '/virtual-lab/vendor/three.core.min.js',
+  '/virtual-lab/vendor/addons/environments/RoomEnvironment.js',
+  '/virtual-lab/vendor/addons/geometries/RoundedBoxGeometry.js',
+  '/virtual-lab/js/models.js',
+  '/virtual-lab/js/textures.js',
+  '/virtual-lab/js/data.js'
 ];
 
 // Install — cache static assets

@@ -38,6 +38,12 @@ const SECTIONS = {
     read:  () => localStorage.getItem("bscku_major") || null,
     write: v => { if (v) localStorage.setItem("bscku_major", v); },
   },
+  // المختبرات الافتراضية — ملخص التقدّم فقط (الحالة، الدرجات، الإنجاز).
+  // حالة طاولة العمل الكاملة (bscku_vlabs_work_v1) تبقى على الجهاز.
+  vlabs: {
+    read:  () => safeParse(localStorage.getItem("bscku_vlabs_v1")),
+    write: v => { if (v) localStorage.setItem("bscku_vlabs_v1", JSON.stringify(v)); },
+  },
   // تقدّم التخرج منتشر على عدة مفاتيح (bscku_grad_x و bscku_done_x_y)
   // فنجمّعها كلها في كائن واحد.
   grad: {

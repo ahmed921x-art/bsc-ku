@@ -203,3 +203,14 @@
 .banner-close:hover { color: #fff; }
 [data-theme="light"] .top-banner { background: linear-gradient(135deg, #4f46e5, #6366f1); }
 [data-theme="light"] .banner-text { color: rgba(255,255,255,.95) !important; }
+
+/* ── Virtual Biology Labs nav item (with the official club logo) ── */
+.nav-links a.vlabs-link, .mobile-nav a.vlabs-link { display: inline-flex; align-items: center; gap: .38rem; }
+.vlabs-link .vlabs-logo {
+  width: 22px; height: 18px; object-fit: contain; background: #fff; border-radius: 5px; padding: 1px 2px;
+  flex-shrink: 0; mix-blend-mode: normal !important; filter: none !important;
+}
+.nav-links a.vlabs-link { color: #a5f3fc; border: 1px solid rgba(34,211,238,.28); background: rgba(34,211,238,.08); }
+[data-theme="light"] .nav-links a.vlabs-link { color: #0e7490 !important; }
+[data-theme="light"] .nav-links a.vlabs-link:hover, [data-theme="light"] .nav-links a.vlabs-link.active { color: #fff !important; }
+
